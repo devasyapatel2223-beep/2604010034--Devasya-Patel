@@ -1,0 +1,174 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 224 39% 7%;
+        --foreground: 210 20% 98%;
+        --card: 221 39% 11%;
+        --card-foreground: 210 20% 98%;
+        --popover: 221 39% 11%;
+        --popover-foreground: 210 20% 98%;
+        --primary: 243 75% 59%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 215 28% 17%;
+        --secondary-foreground: 210 20% 98%;
+        --muted: 215 28% 17%;
+        --muted-foreground: 218 11% 65%;
+        --accent: 215 28% 17%;
+        --accent-foreground: 210 20% 98%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 217 19% 27%;
+        --input: 217 19% 27%;
+        --ring: 239 84% 67%;
+        --radius: 0.625rem;
+    }
+    * {
+        @apply border-border;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-background text-foreground antialiased;
+        font-family: "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+        overflow-x: hidden;
+    }
+    ::selection {
+        background: rgba(99, 102, 241, 0.45);
+        color: #fff;
+    }
+}
+
+@layer components {
+    .glass {
+        background: rgba(17, 24, 39, 0.72);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+    .panel {
+        @apply rounded-[14px] border border-white/[0.07] bg-[#111827]/80;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+    }
+    .gradient-text {
+        background: linear-gradient(100deg, #93c5fd 0%, #818cf8 40%, #a78bfa 70%, #c4b5fd 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-4 h-10 text-sm font-semibold text-white;
+        background: linear-gradient(135deg, #4f46e5, #6d28d9);
+        box-shadow: 0 8px 24px -10px rgba(99, 102, 241, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px -10px rgba(129, 140, 248, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .btn-primary:active:not(:disabled) {
+        transform: translateY(0) scale(0.98);
+    }
+    .btn-primary:disabled {
+        @apply opacity-40 cursor-not-allowed;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-4 h-10 text-sm font-medium text-slate-200 border border-white/10 bg-white/[0.03];
+        transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+    .btn-ghost:hover:not(:disabled) {
+        @apply bg-white/[0.07] border-white/20;
+    }
+    .btn-ghost:active:not(:disabled) {
+        transform: scale(0.98);
+    }
+    .btn-ghost:disabled {
+        @apply opacity-40 cursor-not-allowed;
+    }
+    .field {
+        @apply w-full h-10 rounded-[10px] border border-white/10 bg-[#0d1322] px-3 text-sm text-slate-100 placeholder:text-slate-500 outline-none;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .field:focus {
+        @apply border-indigo-400/70;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+    .label {
+        @apply block text-xs font-medium text-slate-400 mb-1.5;
+    }
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-300/90;
+    }
+    .tnum {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.hero-gradient {
+    background: radial-gradient(60% 60% at 20% 20%, rgba(79, 70, 229, 0.35), transparent 60%),
+        radial-gradient(50% 50% at 80% 30%, rgba(139, 92, 246, 0.28), transparent 60%),
+        radial-gradient(60% 60% at 50% 100%, rgba(37, 99, 235, 0.25), transparent 60%), #0b0f19;
+    background-size: 160% 160%;
+    animation: gradient-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-drift {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+.grid-lines {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+}
+
+.grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+.shimmer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+    animation: shimmer-sweep 4.5s ease-in-out 1.2s infinite;
+}
+@keyframes shimmer-sweep {
+    0% { transform: translateX(-100%); }
+    40%, 100% { transform: translateX(100%); }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+    background-size: 200% 100%;
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-pulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

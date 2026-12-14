@@ -1,0 +1,118 @@
+{
+  "name": "SkillSwap",
+  "description": "Peer skill exchange & time-credit marketplace; students and peer mentors on desktop and mobile web",
+  "build_now": "Choose the smallest useful set of features from the user's scope that delivers the fastest aha moment through a complete core workflow, honoring explicit user priorities.",
+  "tokens": {
+    "colors": {
+      "primary": "#4f46e5",
+      "on-primary": "#ffffff",
+      "primary-container": "#eef2ff",
+      "on-primary-container": "#3730a3",
+      "background": "#0b0f19",
+      "surface": "#111827",
+      "surface-container": "#1f2937",
+      "on-surface": "#f9fafb",
+      "on-surface-variant": "#9ca3af",
+      "outline": "#4b5563",
+      "outline-variant": "#374151",
+      "error": "#ef4444",
+      "on-error": "#ffffff",
+      "error-container": "#450a0a",
+      "on-error-container": "#fca5a5",
+      "success-container": "#052e16",
+      "on-success-container": "#86efac",
+      "warning-container": "#451a03",
+      "on-warning-container": "#fcd34d",
+      "info-container": "#082f49",
+      "on-info-container": "#7dd3fc",
+      "chart-1": "#6366f1",
+      "chart-2": "#8b5cf6",
+      "chart-3": "#06b6d4",
+      "chart-4": "#10b981"
+    },
+    "typography": {
+      "headline-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "24px", "fontWeight": 600, "lineHeight": 1.25},
+      "headline-md": {"fontFamily": "Plus Jakarta Sans", "fontSize": "18px", "fontWeight": 600, "lineHeight": 1.35},
+      "body-md": {"fontFamily": "Plus Jakarta Sans", "fontSize": "14px", "fontWeight": 400, "lineHeight": 1.5},
+      "label-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "14px", "fontWeight": 500, "lineHeight": 1.4},
+      "label-md": {"fontFamily": "Plus Jakarta Sans", "fontSize": "12px", "fontWeight": 500, "lineHeight": 1.4},
+      "number-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "28px", "fontWeight": 600, "lineHeight": 1.2, "fontFeature": "tnum"},
+      "body-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "16px", "fontWeight": 400, "lineHeight": 1.6},
+      "display-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "40px", "fontWeight": 700, "lineHeight": 1.15}
+    },
+    "rounded": {"sm": "6px", "md": "10px", "lg": "16px", "full": "9999px"},
+    "spacing": {"base": "4px", "sm": "8px", "md": "16px", "lg": "24px", "xl": "32px", "control": "38px", "row": "48px", "content-max": "1280px"},
+    "components": {
+      "button-primary": {"backgroundColor": "{colors.primary}", "textColor": "{colors.on-primary}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "button-secondary": {"backgroundColor": "{colors.surface-container}", "textColor": "{colors.on-surface}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "input": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "nav-item-active": {"backgroundColor": "{colors.surface-container}", "textColor": "{colors.primary}", "rounded": "{rounded.md}"},
+      "table-header": {"backgroundColor": "{colors.surface-container}", "textColor": "{colors.on-surface-variant}", "height": "40px"},
+      "table-row": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "height": "{spacing.row}"},
+      "badge-status": {"backgroundColor": "{colors.success-container}", "textColor": "{colors.on-success-container}", "rounded": "{rounded.full}"}
+    }
+  },
+  "guidelines": {
+    "overview": [
+      "Category: Education & EdTech SaaS; sub-category: Peer Skill Exchange & Time-Credit Platform.",
+      "Users and usage: University students and student mentors balancing coursework and practical peer coaching on desktop laptops and mobile screens.",
+      "What suits it: High visual polish, modern dark SaaS aesthetic with indigo and violet gradients, clean tabular numbers, fast demo persona switching without login walls, responsive touch and click targets.",
+      "Concept: Peer Time-Credit Ledger — skills traded for hours rather than cash, backed by an immutable ledger and verified student credentials. Brand moment: Hero gradient badge card featuring STUDENT ROLL NUMBER 2604010034 prominently above the fold.",
+      "User choices: Dark SaaS aesthetic with navy, indigo, blue and violet gradients; no login/signup (fictional member switcher dropdown); navigation strictly: Home, Marketplace, Wallet, My Sessions, Mentor Desk, Exam Progress; Roll Number 2604010034 prominently displayed above fold and in dashboard profiles.",
+      "This design is deliberate: its fonts, colours, flat surfaces, spacing and calm motion take precedence over generic visual defaults."
+    ],
+    "colors": [
+      "Midnight navy (#0b0f19) background with slate-card surfaces (#111827), indigo-600 (#4f46e5) primary, violet-500 accents and subtle gradient glows.",
+      "The primary marks the main action, the selected item, links and focus; everything else stays neutral.",
+      "Statuses: Booked mapped to info, Completed mapped to success, Cancelled mapped to error, Available mapped to success, Fully Booked mapped to warning. Each shows its word in a pill of its container colour with on-container text, or beside a dot, the same colour everywhere."
+    ],
+    "typography": [
+      "Plus Jakarta Sans from Google Fonts at 400, 500, 600 and 700 for all screens: engineered for contemporary EdTech SaaS interfaces with crystal-clear legibility and tight optical balance. None display face needed.",
+      "Labels 12px in on-surface-variant, the smallest size used. Amounts, counts, times and prices in tabular figures, upright and right-aligned in tables; IDs and codes left-aligned. Sentence case."
+    ],
+    "layout": [
+      "Navigation: top bar on desktop with brand logo, 6 links (Home, Marketplace, Wallet, My Sessions, Mentor Desk, Exam Progress), demo user switcher, and current credit pill; collapsible mobile drawer with same routes.",
+      "Content up to 1280px with 24px gutters; each page header has its title on the left and its main button on the right; 4px spacing grid, 44px table rows, 16px card padding.",
+      "Breakpoints: desktop from 1024px; tablet 768 to 1023px; phone below 768px with sticky bottom navigation bar or compact header drawer, stacked cards for tables, 44px touch targets and no sideways scroll."
+    ],
+    "elevation_and_depth": [
+      "Dark SaaS elevation: 1px outline-variant (#374151) borders, layered translucent cards (backdrop-blur-md with bg-surface/80), and smooth gradient drop-shadows on interactive focus cards."
+    ],
+    "shapes": [
+      "10px corners on buttons, inputs and cards; 16px on hero containers and modals; fully round for pills and avatars."
+    ],
+    "components": [
+      "States: hover tints the surface, focus shows a 2px primary ring, disabled is dimmed, and a working button shows a spinner.",
+      "Names (people, clients, products, records) show in full and wrap to two lines; IDs, codes, dates, phone numbers and amounts stay on one line in a column wide enough for them.",
+      "Tables: numbers and their header share one right edge; the header row spans the table and stays visible while scrolling; 1px row dividers; most urgent first.",
+      "Status pills fit their word on one line rather than a fixed width.",
+      "Inputs have a visible label above; search fields leave room for their icon; errors sit under the field and keep what was typed.",
+      "Filter bars hold search and up to two controls in one row; other filters sit in a Filters panel with removable chips.",
+      "Key numbers: one bordered row, label above the value, no icon circles or sparklines.",
+      "Charts: bars from zero, one series in the primary, up to six labels, none overlapping.",
+      "Icons from one line-icon set; on work screens, images only from the user, otherwise initials. Motion: 150ms colour and opacity changes on hover and focus; nothing moves on its own.",
+      "Signature: 1) Roll-number credential identity badge above fold with verified exam student label; 2) Animated time-credit balance ticker pill with live deduction feedback; 3) 7-day slot booking drawer with live confirmation and time-credit debit preview."
+    ],
+    "dos_and_donts": [
+      "Do: one primary button per screen; empty states that say what belongs there, with a first action and the concept's small motif; Reset filters when nothing matches; 0 for zero, a dash for unknown; a screen-reader label on icon-only buttons.",
+      "Don't: cream or beige pages, generic plain unstyled HTML tables, unauthorized auth walls/sign-in modals, missing roll number, 01/02/03 section numbers, monospace labels, emoji icons."
+    ]
+  },
+  "screens": [
+    "In build order; screen 1 is what the main user sees after opening the app.",
+    "1. `/` Home: students, peer mentors, and examiners; answers \"What is SkillSwap, who is the student behind this platform, and how does the time-credit exchange work?\"; hero with Student Roll Number 2604010034 prominent badge, quick platform metrics, how-it-works 3-step credit model, featured high-demand skills; main action Explore Marketplace.",
+    "2. `/marketplace` Marketplace: all learners; answers \"Which mentor skills can I book right now with my available credits?\"; search bar, category pill tabs, level filter, sort by cost/rating, responsive grid of ≥12 skill cards (mentor avatar, title, credit cost, rating, slots remaining, Fully Booked badge), slot booking modal with next 7-day slots; main action Book Session.",
+    "3. `/wallet` Credit Wallet: current active demo member; answers \"How many credits do I have left and what were my recent bookings, earnings and refunds?\"; balance summary cards (Available, Spent, Earned), transaction ledger table with filter by type (Booking/Refund/Earning), timestamp, related session title, delta pill; main action View My Sessions.",
+    "4. `/sessions` My Sessions: learners and mentors; answers \"What upcoming peer sessions do I have and what past sessions can I review?\"; status filter tabs (All, Booked, Completed, Cancelled), booking card list with mentor name, date & time, credits paid, Cancel Session modal with refund preview, interactive 5-star rating submission; main action Find More Mentors.",
+    "5. `/mentor` Mentor Desk: students offering skills; answers \"How are my published offerings performing and which bookings need completion?\"; create new skill offer form (title, description, category, level, credit cost, duration, 7-day slot generator), active listings list, incoming bookings table with Mark Complete action to credit mentor balance; main action Publish New Skill.",
+    "6. `/exam-progress` Exam Progress: evaluator and student; answers \"Does this application satisfy all examination and architectural rubric requirements?\"; student identity header (Roll No 2604010034), live checklist of automated checks (Seed Data, Marketplace Filters, Time-Credit Booking & Balance Debit, Cancellation & Refund, Mentor Desk Flow, Session Rating), pass/fail status pills, rerun self-test button; main action Re-run Verification Suite."
+  ],
+  "first_run": [
+    "Demo data: 12 pre-seeded skill offers across Web Dev, UI/UX, Data Science, DevOps, Mobile, and Algorithm prep; 4 demo personas (Aarav Sharma - 12 credits, Priya Patel - 18 credits, Rohan Iyer - 8 credits, Ananya Gupta - 25 credits); 6 past and upcoming sessions with realistic IST timestamps; instant persona switcher in top navigation without passwords.",
+    "The hero page prominently renders the verified student exam identity card featuring STUDENT ROLL NUMBER: 2604010034."
+  ],
+  "customer_pages": [
+    "Students can browse all skill offers, filter by domain, inspect mentor profiles, view open calendar time slots over the next 7 days, and execute peer bookings with instant time-credit deductions.",
+    "Trust from checkable facts: verified student IDs, exact credit ledger transparency, zero hidden charges, and live exam rubric validation."
+  ]
+}

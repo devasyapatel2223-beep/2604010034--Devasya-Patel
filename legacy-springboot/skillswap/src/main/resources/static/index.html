@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillSwap | Community Skill Exchange</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+<header class="top-header">
+
+    <div class="brand">
+        <div class="brand-icon">S</div>
+
+        <div>
+            <h1>SkillSwap</h1>
+            <span>COMMUNITY SKILL EXCHANGE</span>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <div class="credit-display">
+            <span class="credit-icon">⏱</span>
+
+            <div>
+                <small>Learning Time</small>
+                <strong>
+                    <span id="header-credit-balance">0.0</span> hrs
+                </strong>
+            </div>
+        </div>
+    </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN LAYOUT
+========================= -->
+<div class="app-layout">
+
+    <!-- =====================
+         SIDEBAR
+    ====================== -->
+    <aside class="sidebar">
+
+        <nav>
+
+            <button class="nav-item active" data-section="dashboard">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </button>
+
+            <button class="nav-item" data-section="members">
+                <span class="nav-icon">◉</span>
+                <span>Members</span>
+            </button>
+
+            <button class="nav-item" data-section="skills">
+                <span class="nav-icon">✦</span>
+                <span>Explore Skills</span>
+            </button>
+
+            <button class="nav-item" data-section="sessions">
+                <span class="nav-icon">◷</span>
+                <span>My Sessions</span>
+            </button>
+
+            <button class="nav-item" data-section="ledger">
+                <span class="nav-icon">↔</span>
+                <span>Credit History</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-help">
+
+            <div class="help-icon">?</div>
+
+            <strong>How SkillSwap works</strong>
+
+            <p>
+                Teach a skill to earn time credits.
+                Use those credits to learn from others.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================
+         MAIN CONTENT
+    ====================== -->
+    <main class="main-content">
+
+
+        <!-- ==================================
+             DASHBOARD
+        =================================== -->
+        <section
+            id="dashboard-section"
+            class="content-section active"
+        >
+
+            <!-- Welcome -->
+            <div class="welcome-section">
+
+                <div class="welcome-text">
+
+                    <span class="eyebrow">
+                        DASHBOARD / OVERVIEW
+                    </span>
+
+                    <h2>
+                        Welcome to SkillSwap! 👋
+                    </h2>
+
+                    <p>
+                        Learn something new, share what you know,
+                        and grow together using time instead of money.
+                    </p>
+
+                    <div class="welcome-actions">
+
+                        <button
+                            class="primary-button"
+                            data-section-link="skills"
+                        >
+                            Explore Skills
+                        </button>
+
+                        <button
+                            class="secondary-button"
+                            data-section-link="skills"
+                        >
+                            Offer a Skill
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="welcome-illustration">
+
+                    <div class="exchange-circle">
+
+                        <span>LEARN</span>
+
+                        <div class="exchange-arrow">
+                            ↔
+                        </div>
+
+                        <span>SHARE</span>
+
+                    </div>
+
+                    <small>
+                        Your knowledge has value
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Explanation -->
+            <div class="concept-banner">
+
+                <div class="concept-icon">
+                    ⏱
+                </div>
+
+                <div>
+
+                    <strong>
+                        Your time is the currency
+                    </strong>
+
+                    <p>
+                        Teach for an hour and earn a credit.
+                        Spend a credit to learn for an hour.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stats -->
+            <div class="dashboard-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon learning">
+                        ⏱
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            Learning Time Available
+                        </span>
+
+                        <strong>
+                            <span id="dashboard-credit-balance">
+                                0.0
+                            </span>
+                            <small>hrs</small>
+                        </strong>
+
+                        <p>
+                            Time you can use to learn
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon skills">
+                        ✦
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            Skills to Explore
+                        </span>
+
+                        <strong id="dashboard-skill-count">
+                            0
+                        </strong>
+
+                        <p>
+                            Skills offered by members
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon sessions">
+                        ◷
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            My Learning Sessions
+                        </span>
+
+                        <strong id="dashboard-session-count">
+                            0
+                        </strong>
+
+                        <p>
+                            Sessions you've requested
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Available Skills -->
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        COMMUNITY
+                    </span>
+
+                    <h3>
+                        Skills you can learn
+                    </h3>
+
+                    <p>
+                        Discover what other members are ready to teach.
+                    </p>
+
+                </div>
+
+                <button
+                    class="text-button"
+                    data-section-link="skills"
+                >
+                    View all →
+                </button>
+
+            </div>
+
+
+            <div
+                id="dashboard-skills"
+                class="skills-grid"
+            >
+
+                <!-- JavaScript loads skills here -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             MEMBERS
+        =================================== -->
+        <section
+            id="members-section"
+            class="content-section"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        COMMUNITY
+                    </span>
+
+                    <h2>Members</h2>
+
+                    <p>
+                        Create and view members of the SkillSwap community.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="two-column-layout">
+
+                <!-- Create Member -->
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Join SkillSwap</h3>
+
+                            <p>
+                                Create a new community member.
+                            </p>
+                        </div>
+
+                        <span class="panel-icon">
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <form id="member-form">
+
+                        <div class="form-group">
+
+                            <label for="member-name">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="member-name"
+                                placeholder="e.g. Rahul Kumar"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="member-email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="member-email"
+                                placeholder="e.g. rahul@example.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="primary-button full-width"
+                        >
+                            Create Member
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Member List -->
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Community Members</h3>
+
+                            <p>
+                                People participating in SkillSwap.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="members-list"
+                        class="members-list"
+                    >
+
+                        <!-- JavaScript loads members -->
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             SKILLS
+        =================================== -->
+        <section
+            id="skills-section"
+            class="content-section"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        EXPLORE
+                    </span>
+
+                    <h2>Skills</h2>
+
+                    <p>
+                        Find something to learn or offer a skill you know.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="two-column-layout">
+
+                <!-- Create Skill -->
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>Share Your Skill</h3>
+
+                            <p>
+                                Teach something you know and earn time credits.
+                            </p>
+
+                        </div>
+
+                        <span class="panel-icon">
+                            ✦
+                        </span>
+
+                    </div>
+
+
+                    <form id="skill-form">
+
+                        <div class="form-group">
+
+                            <label for="skill-name">
+                                Skill Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="skill-name"
+                                placeholder="e.g. Python Programming"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="skill-description">
+                                Description
+                            </label>
+
+                            <textarea
+                                id="skill-description"
+                                placeholder="Tell others what you can teach..."
+                                rows="4"
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="skill-hours">
+                                Available Teaching Hours
+                            </label>
+
+                            <input
+                                type="number"
+                                id="skill-hours"
+                                min="0.5"
+                                step="0.5"
+                                placeholder="e.g. 4"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="skill-provider">
+                                Your Member ID
+                            </label>
+
+                            <input
+                                type="number"
+                                id="skill-provider"
+                                placeholder="e.g. 3"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="primary-button full-width"
+                        >
+                            Offer This Skill
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Skills -->
+                <div class="panel wide-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>Available Skills</h3>
+
+                            <p>
+                                Learn from other members in the community.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="skills-list"
+                        class="skills-grid"
+                    >
+
+                        <!-- JavaScript loads skills -->
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             SESSIONS
+        =================================== -->
+        <section
+            id="sessions-section"
+            class="content-section"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        LEARNING
+                    </span>
+
+                    <h2>My Sessions</h2>
+
+                    <p>
+                        Request, manage and complete your learning sessions.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel session-request-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>Request a Learning Session</h3>
+
+                        <p>
+                            Choose a skill and decide how much time you want to learn.
+                        </p>
+
+                    </div>
+
+                    <span class="panel-icon">
+                        ◷
+                    </span>
+
+                </div>
+
+
+                <form id="session-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="session-skill">
+                                Skill Offer ID
+                            </label>
+
+                            <input
+                                type="number"
+                                id="session-skill"
+                                placeholder="e.g. 2"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="session-requester">
+                                Your Member ID
+                            </label>
+
+                            <input
+                                type="number"
+                                id="session-requester"
+                                placeholder="e.g. 2"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="session-hours">
+                                Learning Hours
+                            </label>
+
+                            <input
+                                type="number"
+                                id="session-hours"
+                                min="0.5"
+                                step="0.5"
+                                placeholder="e.g. 1.5"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Request Session
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        ACTIVITY
+                    </span>
+
+                    <h3>
+                        Your Sessions
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="sessions-list"
+                class="sessions-list"
+            >
+
+                <!-- JavaScript loads sessions -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             CREDIT LEDGER
+        =================================== -->
+        <section
+            id="ledger-section"
+            class="content-section"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        TRANSACTIONS
+                    </span>
+
+                    <h2>Credit History</h2>
+
+                    <p>
+                        See how your time credits have been earned and spent.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>Your Time-Credit Activity</h3>
+
+                        <p>
+                            Every completed session creates a credit transaction.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ledger-search">
+
+                    <div class="form-group">
+
+                        <label for="ledger-member">
+                            Member ID
+                        </label>
+
+                        <input
+                            type="number"
+                            id="ledger-member"
+                            placeholder="Enter your member ID"
+                        >
+
+                    </div>
+
+
+                    <button
+                        id="load-ledger-button"
+                        class="primary-button"
+                    >
+                        View Credit History
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="ledger-list"
+                    class="ledger-list"
+                >
+
+                    <!-- JavaScript loads ledger -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- =========================
+     NOTIFICATION
+========================= -->
+<div
+    id="notification"
+    class="notification"
+>
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
